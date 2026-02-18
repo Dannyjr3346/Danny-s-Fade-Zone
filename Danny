@@ -1,0 +1,125 @@
+import React, { useState } from "react";
+
+export default function BarberSalonWebsite() {
+  const [appointments, setAppointments] = useState([]);
+  const [name, setName] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [reviews, setReviews] = useState([]);
+  const [reviewText, setReviewText] = useState("");
+
+  const timeSlots = [
+    "10:00 AM",
+    "11:00 AM",
+    "12:00 PM",
+    "1:00 PM",
+    "2:00 PM",
+    "3:00 PM",
+    "4:00 PM",
+    "5:00 PM",
+    "6:00 PM",
+  ];
+
+  const bookAppointment = () => {
+    if (!name || !date || !time) return;
+    setAppointments([...appointments, { name, date, time }]);
+    setName("");
+    setDate("");
+    setTime("");
+  };
+
+  const submitReview = () => {
+    if (!reviewText) return;
+    setReviews([...reviews, reviewText]);
+    setReviewText("");
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-6">
+      <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-lg p-6">
+        <h1 className="text-3xl font-bold text-center mb-2">Danny's Fade Zone</h1>
+        <p className="text-center text-gray-600 mb-6">
+          Professional fades • Sharp line-ups • Home-based barber studio
+        </p>
+
+        {/* Booking Section */}
+        <div className="mb-8">
+          <h2 className="text-2xl font-semibold mb-4">Book an Appointment (\$5 Non-Refundable Booking Fee)</h2>
+          <div className="grid gap-4">
+            <input
+              className="border p-2 rounded"
+              placeholder="Your Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+            <input
+              type="date"
+              className="border p-2 rounded"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+            />
+            <select
+              className="border p-2 rounded"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+            >
+              <option value="">Select Time Slot</option>
+              {timeSlots.map((slot) => (
+                <option key={slot} value={slot}>
+                  {slot}
+                </option>
+              ))}
+            </select>
+            <p className="text-sm text-gray-600 mb-2">\$5 booking fee required to confirm your slot (non-refundable).</p>
+            <button
+              onClick={bookAppointment}
+              className="bg-black text-white py-2 rounded hover:bg-gray-800"
+            >
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        {/* Appointments Display */}
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold mb-2">Upcoming Appointments</h2>
+          {appointments.length === 0 && (
+            <p className="text-gray-500">No bookings yet.</p>
+          )}
+          <ul className="space-y-2">
+            {appointments.map((a, i) => (
+              <li key={i} className="border p-2 rounded">
+                {a.name} – {a.date} at {a.time}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Reviews Section */}
+        <div>
+          <h2 className="text-2xl font-semibold mb-4">Client Reviews</h2>
+          <textarea
+            className="w-full border p-2 rounded mb-2"
+            placeholder="Leave your review..."
+            value={reviewText}
+            onChange={(e) => setReviewText(e.target.value)}
+          />
+          <button
+            onClick={submitReview}
+            className="bg-black text-white py-2 px-4 rounded hover:bg-gray-800"
+          >
+            Submit Review
+          </button>
+
+          <div className="mt-4 space-y-2">
+            {reviews.map((r, i) => (
+              <div key={i} className="border p-2 rounded bg-gray-50">
+                {r}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
